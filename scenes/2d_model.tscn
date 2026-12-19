@@ -1,0 +1,533 @@
+[gd_scene format=3 uid="uid://bfr034wkbltbp"]
+
+[ext_resource type="Script" uid="uid://c5al5na0h2i7t" path="res://addons/shape_rect/shape_rect.gd" id="1_4a428"]
+
+[node name="2DModel" type="Node2D" unique_id=30872977]
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1127278481]
+custom_minimum_size = Vector2(320, 320)
+offset_right = 100.0
+offset_bottom = 100.0
+border_width = 5.0
+
+[node name="Elf" type="Control" parent="." unique_id=338180841]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 41.0
+offset_right = 139.0
+offset_bottom = 176.0
+scale = Vector2(3, 3)
+
+[node name="LeftArm" type="Control" parent="Elf" unique_id=537344831]
+anchors_preset = 0
+offset_left = -12.666667
+offset_top = 6.945928
+offset_right = 27.333332
+offset_bottom = 46.945927
+rotation = -0.17453292
+
+[node name="ArmL" type="Control" parent="Elf/LeftArm" unique_id=442384525]
+anchors_preset = 0
+offset_left = 38.66667
+offset_top = 60.666668
+offset_right = 46.66667
+offset_bottom = 75.66667
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.16303977, 0.4557292, 0.15924893, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="ArmL2" type="Control" parent="Elf/LeftArm" unique_id=1940102288]
+anchors_preset = 0
+offset_left = 29.0
+offset_top = 61.0
+offset_right = 37.0
+offset_bottom = 65.96948
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9529412, 0.9764706, 0.9137255, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="ArmL3" type="Control" parent="Elf/LeftArm" unique_id=33641720]
+anchors_preset = 0
+offset_left = 26.333334
+offset_top = 61.0
+offset_right = 34.333336
+offset_bottom = 63.535564
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9764706, 0.7490196, 0.56078434, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="RightArm" type="Control" parent="Elf" unique_id=1965301328]
+anchors_preset = 0
+offset_left = 87.666664
+offset_top = 134.94592
+offset_right = 127.666664
+offset_bottom = 174.94592
+rotation = 3.3161256
+
+[node name="ArmL" type="Control" parent="Elf/RightArm" unique_id=591816059]
+anchors_preset = 0
+offset_left = 38.66667
+offset_top = 60.666668
+offset_right = 46.66667
+offset_bottom = 75.66667
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.16303977, 0.4557292, 0.15924893, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="ArmL2" type="Control" parent="Elf/RightArm" unique_id=1691444759]
+anchors_preset = 0
+offset_left = 29.0
+offset_top = 61.0
+offset_right = 37.0
+offset_bottom = 65.96948
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9529412, 0.9764706, 0.9137255, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="ArmL3" type="Control" parent="Elf/RightArm" unique_id=1291884529]
+anchors_preset = 0
+offset_left = 26.333334
+offset_top = 61.0
+offset_right = 34.333336
+offset_bottom = 63.535564
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9764706, 0.7490196, 0.56078434, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Body" type="Control" parent="Elf" unique_id=1092678892]
+anchors_preset = 0
+offset_left = 0.33333334
+offset_top = 5.0
+offset_right = 40.333332
+offset_bottom = 45.0
+
+[node name="RightLeg" type="Control" parent="Elf/Body" unique_id=1638842457]
+anchors_preset = 0
+offset_left = 1.3333334
+offset_top = 0.33333334
+offset_right = 41.333332
+offset_bottom = 40.333332
+metadata/_edit_group_ = true
+
+[node name="LegL2" type="Control" parent="Elf/Body/RightLeg" unique_id=1165097609]
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 68.999985
+offset_right = 59.0
+offset_bottom = 83.999985
+rotation = -0.17453292
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.16303977, 0.4557292, 0.15924893, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="LegL4" type="Control" parent="Elf/Body/RightLeg" unique_id=26980107]
+anchors_preset = 0
+offset_left = 52.941437
+offset_top = 80.01042
+offset_right = 60.941437
+offset_bottom = 85.01042
+rotation = -0.17453292
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0, 0, 0, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="RightLeg2" type="Control" parent="Elf/Body" unique_id=654749958]
+anchors_preset = 0
+offset_left = -0.6666667
+offset_top = 0.6666666
+offset_right = 68.0
+offset_bottom = 86.666664
+metadata/_edit_group_ = true
+
+[node name="LegL" type="Control" parent="Elf/Body/RightLeg2" unique_id=960807846]
+anchors_preset = 0
+offset_left = 37.66667
+offset_top = 66.66667
+offset_right = 45.66667
+offset_bottom = 81.66667
+rotation = 0.17453292
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.16303977, 0.4557292, 0.15924893, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="LegL3" type="Control" parent="Elf/Body/RightLeg2" unique_id=1554258223]
+anchors_preset = 0
+offset_left = 35.747147
+offset_top = 77.55286
+offset_right = 43.747147
+offset_bottom = 82.55286
+rotation = 0.17453292
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0, 0, 0, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Torso" type="Control" parent="Elf/Body" unique_id=1567718440]
+anchors_preset = 0
+offset_left = 33.0
+offset_top = 51.0
+offset_right = 65.0
+offset_bottom = 75.333336
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.16303977, 0.4557292, 0.15924893, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Belt" type="Control" parent="Elf/Body" unique_id=2045450551]
+anchors_preset = 0
+offset_left = 33.0
+offset_top = 60.333332
+offset_right = 65.0
+offset_bottom = 67.33333
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.72156864, 0.41568628, 0.14117648, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Buckle" type="Control" parent="Elf/Body" unique_id=1346220868]
+anchors_preset = 0
+offset_left = 45.0
+offset_top = 60.333332
+offset_right = 54.0
+offset_bottom = 67.33333
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 13
+color = Color(0.8980392, 0.627451, 0.11764706, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Head" type="Control" parent="Elf" unique_id=1125262673]
+anchors_preset = 0
+offset_left = 31.0
+offset_top = 20.0
+offset_right = 68.0
+offset_bottom = 59.666668
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9764706, 0.7490196, 0.56078434, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="EyeL" type="Control" parent="Elf" unique_id=1770168636]
+anchors_preset = 0
+offset_left = 38.0
+offset_top = 30.0
+offset_right = 78.0
+offset_bottom = 70.0
+scale = Vector2(1.5, 1.5)
+metadata/_edit_group_ = true
+
+[node name="White" type="Control" parent="Elf/EyeL" unique_id=674205771]
+anchors_preset = 0
+offset_left = -3.0
+offset_right = 5.0
+offset_bottom = 8.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Brown" type="Control" parent="Elf/EyeL" unique_id=1083316290]
+visible = false
+anchors_preset = 0
+offset_left = -1.9999988
+offset_top = 1.333334
+offset_right = 4.000001
+offset_bottom = 7.333334
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0.5529412, 0.23137255, 0.08627451, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Pupil" type="Control" parent="Elf/EyeL" unique_id=455759995]
+anchors_preset = 0
+offset_left = -1.3333334
+offset_top = 2.0
+offset_right = 3.6666665
+offset_bottom = 7.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0, 0, 0, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Shine" type="Control" parent="Elf/EyeL" unique_id=1171411275]
+anchors_preset = 0
+offset_top = 2.6666672
+offset_right = 1.333334
+offset_bottom = 4.666667
+mouse_filter = 1
+script = ExtResource("1_4a428")
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="EyeL2" type="Control" parent="Elf" unique_id=151751598]
+anchors_preset = 0
+offset_left = 58.000004
+offset_top = 30.0
+offset_right = 98.0
+offset_bottom = 70.0
+scale = Vector2(1.5, 1.5)
+metadata/_edit_group_ = true
+
+[node name="White" type="Control" parent="Elf/EyeL2" unique_id=407045228]
+anchors_preset = 0
+offset_left = -3.0
+offset_right = 5.0
+offset_bottom = 8.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Brown" type="Control" parent="Elf/EyeL2" unique_id=1267700903]
+visible = false
+anchors_preset = 0
+offset_left = -1.9999962
+offset_top = 1.333334
+offset_right = 4.000004
+offset_bottom = 7.333334
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0.5529412, 0.23137255, 0.08627451, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Pupil" type="Control" parent="Elf/EyeL2" unique_id=1285135313]
+anchors_preset = 0
+offset_left = -2.0000024
+offset_top = 2.0
+offset_right = 2.9999976
+offset_bottom = 7.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0, 0, 0, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Shine" type="Control" parent="Elf/EyeL2" unique_id=247475330]
+anchors_preset = 0
+offset_left = -0.6666693
+offset_top = 2.6666672
+offset_right = 0.66666466
+offset_bottom = 4.666667
+mouse_filter = 1
+script = ExtResource("1_4a428")
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Mouth" type="Control" parent="Elf" unique_id=2145177016]
+anchors_preset = 0
+offset_left = 59.0
+offset_top = 57.0
+offset_right = 78.27072
+offset_bottom = 64.186325
+rotation = 3.1415927
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 49
+color = Color(0.39607844, 0.14509805, 0.09411765, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Teeth" type="Control" parent="Elf" unique_id=1180807396]
+anchors_preset = 0
+offset_left = 58.0
+offset_top = 52.0
+offset_right = 75.33067
+offset_bottom = 54.220882
+rotation = 3.1415927
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.9529412, 0.9764706, 0.9137255, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="EarL" type="Control" parent="Elf" unique_id=1625863896]
+anchors_preset = 0
+offset_left = 31.0
+offset_top = 48.666668
+offset_right = 48.908783
+offset_bottom = 66.575455
+rotation = 3.1415927
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 5
+color = Color(0.9764706, 0.7490196, 0.56078434, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="EarR" type="Control" parent="Elf" unique_id=1811220262]
+anchors_preset = 0
+offset_left = 86.333336
+offset_top = 31.666668
+offset_right = 104.24212
+offset_bottom = 49.575455
+rotation = 1.5707964
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 5
+color = Color(0.9764706, 0.7490196, 0.56078434, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Hat" type="Control" parent="Elf" unique_id=1691177399]
+anchors_preset = 0
+offset_left = 34.0
+offset_top = 73.33333
+offset_right = 74.0
+offset_bottom = 113.33333
+
+[node name="Main" type="Control" parent="Elf/Hat" unique_id=1491732478]
+anchors_preset = 0
+offset_left = -2.333334
+offset_top = -76.0
+offset_right = 33.333336
+offset_bottom = -50.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 4
+color = Color(0.16470589, 0.45490196, 0.16078432, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Base" type="Control" parent="Elf/Hat" unique_id=547833674]
+anchors_preset = 0
+offset_left = -4.666666
+offset_top = -54.333332
+offset_right = 36.0
+offset_bottom = -47.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+shape = 0
+color = Color(0.95071226, 0.9764706, 0.9152296, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="PomPom" type="Control" parent="Elf/Hat" unique_id=1950762459]
+anchors_preset = 0
+offset_left = 12.0
+offset_top = -78.666664
+offset_right = 19.333332
+offset_bottom = -71.66666
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0.9529412, 0.9764706, 0.9137255, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"
+
+[node name="Nose" type="Control" parent="Elf" unique_id=1073428258]
+anchors_preset = 0
+offset_left = 46.0
+offset_top = 43.0
+offset_right = 53.0
+offset_bottom = 47.0
+mouse_filter = 1
+script = ExtResource("1_4a428")
+color = Color(0.8901961, 0.5019608, 0.35686275, 1)
+outline_width = 0.2
+outline_color = Color(0.22395831, 0.15323465, 0.087562636, 1)
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"

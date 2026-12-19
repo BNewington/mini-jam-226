@@ -1,23 +1,36 @@
 [gd_scene format=3 uid="uid://by2b6ai54re71"]
 
 [ext_resource type="Script" uid="uid://r30fy6yyxrn" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://bfr034wkbltbp" path="res://scenes/2d_model.tscn" id="2_g2els"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_or6fb"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_g2els"]
+size = Vector3(3, 3, 3)
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_4a428"]
+viewport_path = NodePath("SubViewport")
 
 [node name="Player" type="CharacterBody3D" unique_id=1514030714]
 script = ExtResource("1_3vyb7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=778335501]
-mesh = SubResource("CapsuleMesh_or6fb")
-
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1144658677]
-shape = SubResource("CapsuleShape3D_u8vuu")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013671875, 0)
+shape = SubResource("BoxShape3D_g2els")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=753633391]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-spring_length = 5.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+spring_length = 4.0
 
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1300292453]
 transform = Transform3D(1, 0, 0, 0, 0.96947557, 0.24518804, 0, -0.24518804, 0.96947557, 0, 0, 0)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=771766300]
+billboard = 1
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_4a428")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1213317907]
+transparent_bg = true
+size = Vector2i(320, 320)
+
+[node name="2DModel" parent="SubViewport" unique_id=30872977 instance=ExtResource("2_g2els")]

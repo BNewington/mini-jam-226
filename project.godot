@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/2d_shapes/plugin.cfg", "res://addons/primitive_2d/plugin.cfg", "res://addons/shape_rect/plugin.cfg", "res://addons/simple_shapes/plugin.cfg")
+
 [gui]
 
 common/auto_focus_strategy=1
