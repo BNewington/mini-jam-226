@@ -15,7 +15,7 @@ Shape the table to the fields decided in [How items, recipes and workstation kin
 
 ## Resolution
 
-Prototyped with the owner, 2026-12-21. The draft is kept on the throwaway local branch `prototype/starting-content` (`wayfinder/factory-rework/prototypes/starting-content.PROTOTYPE.md`, never merged). It was accepted as drafted except for the Supply's size. Every number below is a first guess that the **Balancing and pacing** work will tune.
+Prototyped with the owner, 2026-12-21. The draft is kept on the throwaway branch `prototype/starting-content`: [starting-content.PROTOTYPE.md](https://github.com/BNewington/mini-jam-226/blob/prototype/starting-content/wayfinder/factory-rework/prototypes/starting-content.PROTOTYPE.md) (never merged). It was accepted as drafted except for the Supply's size. Every number below is a first guess that the **Balancing and pacing** work will tune.
 
 - **Three workstation kinds, all available from the start** (no unlocks; the order list does the pacing).
 - **A product earns roughly 4–5× the cheer of the raw materials in it**, and raw materials earn 1, so crafting always beats delivering raw.
