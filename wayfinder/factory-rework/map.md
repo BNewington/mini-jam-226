@@ -36,6 +36,8 @@ Decided while charting (the starting point for every ticket):
 
 <!-- one line per closed ticket: - [title](tickets/NN-slug.md): gist -->
 
+- [Godot 4.8 approaches for tick-based factory sims](tickets/02-godot-tick-sim-research.md): fixed-step accumulator in `_physics_process`, renderer lerps items between cells, typed dicts OK, item types as Resources rather than enum ints.
+
 ## Not yet specified
 
 - **UI layout:** how the toolbar, info panels and HUD look and fit together. Needs content and workstation behaviour settled first.
