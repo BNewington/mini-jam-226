@@ -8,7 +8,7 @@ status: open
 
 ## Destination
 
-A build-ready spec, kept in this folder on `claude-improvements`, for the reworked factory. It covers the tick-based simulation, a shared building base, 1×1, 2×1 and 2×2 workstations with elves beside them, Junctions, choosing what a Supply makes, Santa's Sleigh with orders and Christmas Cheer, build tools, camera and UI. Every decision is made, and it ends with a build order.
+A build-ready spec, kept in this folder on `claude-improvements`, for the reworked factory. It covers the tick-based simulation, rounds with play/pause (build between rounds or while paused), a shared building base, 1×1, 2×1 and 2×2 workstations with elves beside them, Junctions, choosing what a Supply makes, Santa's Sleigh with orders and Christmas Cheer, build tools, camera and UI. Every decision is made, and it ends with a build order.
 
 ## Notes
 
@@ -40,6 +40,7 @@ Decided while charting (the starting point for every ticket):
 - [Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md): 0.1 s tick; speeds are whole ticks per cell or item (basic belt 5, Supply 10) so they can be upgraded; one item per cell, moved downstream first; belts accept from back and sides; Splitter and Merger become one Junction.
 - [How items, recipes and workstation kinds are stored as data](tickets/03-item-recipe-and-kind-data.md): `ItemType`, `Recipe` and `BuildingKind`/`WorkstationKind` resources in `data/`, all gathered in one `GameContent` file with costs and the inline order list; `Worker` and the item enum go.
 - [Starting content draft](tickets/04-starting-content-draft.md): 3 raw materials, 6 crafted items, 3 workstation kinds all available from the start, a 10-order list; the Supply stays 3×3 with one output per side; numbers left to balancing.
+- [Building base and grid ownership](tickets/05-building-base-and-grid-ownership.md): a `Building` base (kind, origin, facing, `tick`/`can_accept`/`accept`, `can_connect`), connections only through belts, a cell→Building-or-Elf grid, and `FactoryManager` split into `Grid`, `GameState`, `Simulation` and `BuildController`.
 
 ## Not yet specified
 
@@ -50,6 +51,7 @@ Decided while charting (the starting point for every ticket):
 ## Out of scope
 
 - Countdown, winning and losing.
+- Tower defence. Rounds are added now as groundwork for it, but the defence itself is a later effort.
 - Filters on Junctions.
 - How belts and Supplies are upgraded (cost, tool, tiers). The sim keeps speed as a per-building number so upgrades can come later ([Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md)).
 - Elves walking around (no pathfinding).
