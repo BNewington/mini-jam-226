@@ -43,12 +43,11 @@ Decided while charting (the starting point for every ticket):
 - [Building base and grid ownership](tickets/05-building-base-and-grid-ownership.md): a `Building` base (kind, origin, facing, `tick`/`can_accept`/`accept`, `can_connect`), connections only through belts, a cell→Building-or-Elf grid, and `FactoryManager` split into `Grid`, `GameState`, `Simulation` and `BuildController`.
 - [Workstation and elf behaviour details](tickets/06-workstation-and-elf-behaviour.md): a craft starts with a full set of ingredients and an empty output slot, each Elf adds 1 progress per tick, ingredients are taken at the end, one output slot, recipe changes keep shared stock, and five statuses show why it's stuck.
 - [Rounds and play/pause](tickets/08-rounds-and-play-pause.md): a Round runs until its own Orders are filled, then the factory is cleared; Space plays/pauses; build only while paused or between rounds; only Orders earn cheer, sliding from max to min over a timer; generated rounds follow the hand-written six.
+- [Build tools and camera controls](tickets/07-build-tools-and-camera.md): L-shaped belt drags (R flips the corner) that re-face existing belts, footprints centred on the mouse by one snapping formula, right-drag delete, green/red/orange previews, and a clamped pivot camera with Q/E orbit.
 
 ## Not yet specified
 
-- **UI layout:** how the toolbar, info panels and HUD look and fit together. Content, workstation behaviour and rounds are settled; it still waits on the build tools.
-- **Balancing and pacing:** the rounds, Order rewards (max, min, duration), the generated-round formula and costs as one curve: how fast the game ramps up and when each workstation kind becomes needed.
-- **Build order:** the final step-by-step order to build everything, once the decisions are in.
+Nothing left in the fog: the last patches became [UI layout](tickets/09-ui-layout.md), [Balancing and pacing](tickets/10-balancing-and-pacing.md) and [Build order](tickets/11-build-order.md).
 
 ## Out of scope
 
