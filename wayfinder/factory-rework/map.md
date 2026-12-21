@@ -41,6 +41,7 @@ Decided while charting (the starting point for every ticket):
 - [How items, recipes and workstation kinds are stored as data](tickets/03-item-recipe-and-kind-data.md): `ItemType`, `Recipe` and `BuildingKind`/`WorkstationKind` resources in `data/`, all gathered in one `GameContent` file with costs and the inline order list; `Worker` and the item enum go.
 - [Starting content draft](tickets/04-starting-content-draft.md): 3 raw materials, 6 crafted items, 3 workstation kinds all available from the start, a 10-order list; the Supply stays 3×3 with one output per side; numbers left to balancing.
 - [Building base and grid ownership](tickets/05-building-base-and-grid-ownership.md): a `Building` base (kind, origin, facing, `tick`/`can_accept`/`accept`, `can_connect`), connections only through belts, a cell→Building-or-Elf grid, and `FactoryManager` split into `Grid`, `GameState`, `Simulation` and `BuildController`.
+- [Workstation and elf behaviour details](tickets/06-workstation-and-elf-behaviour.md): a craft starts with a full set of ingredients and an empty output slot, each Elf adds 1 progress per tick, ingredients are taken at the end, one output slot, recipe changes keep shared stock, and five statuses show why it's stuck.
 
 ## Not yet specified
 
