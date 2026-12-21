@@ -7,7 +7,7 @@ An isometric papercraft factory game: raw materials flow along belts through wor
 ### Buildings
 
 **Building**:
-Anything placed on the grid: a Belt, Splitter, Merger, Supply, Workstation or Santa's Sleigh.
+Anything placed on the grid: a Belt, Junction, Supply, Workstation or Santa's Sleigh.
 _Avoid_: Object, machine, structure
 
 **Supply**:
@@ -15,14 +15,12 @@ A building that produces a chosen raw material and pushes it onto belts leading 
 _Avoid_: Store, source, spawner
 
 **Belt**:
-A one-cell conveyor that carries items one cell at a time in the direction it faces.
+A one-cell conveyor that carries items one cell at a time in the direction it faces, taking them in from its back or sides.
 _Avoid_: Conveyor, belt segment
 
-**Splitter**:
-A one-cell building that takes items from one input and hands them out to its other sides in turn.
-
-**Merger**:
-A one-cell building that takes items from several inputs in turn and sends them out of one output.
+**Junction**:
+A one-cell building that takes items from all its inputs in turn and hands them to all its outputs in turn; the belts laid around it make it split or merge a line.
+_Avoid_: Splitter, merger
 
 **Workstation**:
 A building, 1×1, 2×1 or 2×2, that turns ingredients into a product by following its chosen Recipe, as long as Elves are working at it.

@@ -8,7 +8,7 @@ status: open
 
 ## Destination
 
-A build-ready spec, kept in this folder on `claude-improvements`, for the reworked factory. It covers the tick-based simulation, a shared building base, 1×1, 2×1 and 2×2 workstations with elves beside them, splitters and mergers, choosing what a Supply makes, Santa's Sleigh with orders and Christmas Cheer, build tools, camera and UI. Every decision is made, and it ends with a build order.
+A build-ready spec, kept in this folder on `claude-improvements`, for the reworked factory. It covers the tick-based simulation, a shared building base, 1×1, 2×1 and 2×2 workstations with elves beside them, Junctions, choosing what a Supply makes, Santa's Sleigh with orders and Christmas Cheer, build tools, camera and UI. Every decision is made, and it ends with a build order.
 
 ## Notes
 
@@ -26,7 +26,7 @@ Decided while charting (the starting point for every ticket):
 - **Inputs and outputs, for every building:** a belt pointing in is an input, a belt pointing away is an output. Several outputs are fed in turn. R only changes shape and looks.
 - **Workstation stock:** it holds each ingredient of its chosen recipe, up to twice what one craft uses, and crafts once everything is in. Items it can't take wait on the belt and block it.
 - Deleting a workstation sends its elves back to the pool and loses its stored ingredients.
-- **Splitter** (1×1): one input, outputs fed in turn. **Merger** (1×1): inputs taken in turn, one output.
+- **Junction** (1×1, replaces Splitter and Merger; see [Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md)): inputs taken in turn, outputs fed in turn.
 - **Santa's Sleigh**: one, 3×3, already placed, can't be moved or deleted, takes items from any side. Every delivered item earns Christmas Cheer, more for complex items. Orders come from a fixed hand-written list, up to 3 open at a time, with a cheer bonus for finishing one. You start with enough cheer for one Supply and a couple of elves.
 - Belts and workstations are free.
 - **Controls:** R rotates; mouse wheel zooms; WASD or middle-drag pans; Q/E turns the camera 90°; right-click deletes; click-drag lays a line of belts.
@@ -37,6 +37,7 @@ Decided while charting (the starting point for every ticket):
 <!-- one line per closed ticket: - [title](tickets/NN-slug.md): gist -->
 
 - [Godot 4.8 approaches for tick-based factory sims](tickets/02-godot-tick-sim-research.md): fixed-step accumulator in `_physics_process`, renderer lerps items between cells, typed dicts OK, item types as Resources rather than enum ints.
+- [Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md): 0.1 s tick; speeds are whole ticks per cell or item (basic belt 5, Supply 10) so they can be upgraded; one item per cell, moved downstream first; belts accept from back and sides; Splitter and Merger become one Junction.
 
 ## Not yet specified
 
@@ -47,7 +48,8 @@ Decided while charting (the starting point for every ticket):
 ## Out of scope
 
 - Countdown, winning and losing.
-- Filters on splitters.
+- Filters on Junctions.
+- How belts and Supplies are upgraded (cost, tool, tiers). The sim keeps speed as a per-building number so upgrades can come later ([Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md)).
 - Elves walking around (no pathfinding).
 - Elves with trades.
 - Menus, settings and a tutorial.
