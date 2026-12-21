@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!--
+  PROTOTYPE (throwaway) for the "UI layout" ticket (wayfinder/factory-rework/tickets/09-ui-layout.md).
+  Three structurally different layouts of the toolbar, HUD and info panels over a fake factory view,
+  switchable with ?variant=A|B|C, the bottom bar or the arrow keys.
+  The game is Godot, not web: this is only a picture to react to, not code to keep.
+  S (or the bar's state button) cycles Between rounds / Running / Paused.
+  Click the Sewing Table or the Supply in the fake view to swap the info panel.
+
+  VERDICT (2026-12-21): variant D won. It is a LAYOUT ONLY: where things sit and what they show.
+  Colours, fonts, icons, sizes and every other specific will change to match the papercraft art style.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE: UI layout</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; overflow: hidden; font: 14px/1.3 system-ui, sans-serif; color: #2b2118; background: #e9dfcc; }
+  #world { position: absolute; inset: 0; }
+  #ui { position: absolute; inset: 0; pointer-events: none; }
+  #ui * { pointer-events: auto; }
+  .paper { background: #fffaf0; border: 2px solid #8a6a46; border-radius: 6px; box-shadow: 3px 3px 0 rgba(90,60,30,.35); }
+  .btn { border: 2px solid #8a6a46; background: #fff3dc; border-radius: 5px; padding: 4px 8px; cursor: pointer; font: inherit; }
+  .btn:hover { background: #ffe6b8; }
+  .btn.on { background: #c8e6b0; }
+  .disabled { opacity: .4; filter: grayscale(1); pointer-events: none !important; }
+  .icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 6px; font-size: 20px; background: #f3e4c8; }
+  .key { font-size: 10px; color: #8a6a46; }
+  .bar { height: 7px; background: #eadbc0; border-radius: 4px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: #6aa84f; }
+  .reward { font-weight: 700; color: #b0302a; }
+  .muted { color: #8a6a46; font-size: 12px; }
+  .status-bad { color: #b0302a; font-weight: 600; }
+  .status-ok { color: #3d7a2a; font-weight: 600; }
+  h4 { margin: 0 0 6px; }
+  select { font: inherit; }
+  .hint { font-weight: 700; color: #b0302a; }
+
+  #switcher { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 99; display: flex; gap: 8px; align-items: center;
+    background: #111; color: #fff; padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 16px rgba(0,0,0,.4); font: 13px system-ui; }
+  #switcher button { background: #333; color: #fff; border: 0; border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<svg id="world" viewBox="-500 -300 1000 600" preserveAspectRatio="xMidYMid slice"></svg>
+<div id="ui"></div>
+<div id="switcher">
+  <button id="prev">←</button><span id="label"></span><button id="next">→</button>
+  <button id="state" title="S"></button>
+</div>
+<script>
+// ---------- fake game state ----------
+const S = {
+  phase: 'between', // between | running | paused
+  cheer: 34, idleElves: 1, hireCost: 10, round: 3, rounds: 6,
+  orders: [
+    { item: 'Teddy Bear', icon: '🧸', have: 2, count: 5, max: 90, min: 60, dur: 30, t: 0 },
+    { item: 'Wooden Rod', icon: '🪵', have: 18, count: 25, max: 112, min: 75, dur: 150, t: 0 },
+  ],
+  selected: 'workstation',
+};
+const TOOLS = [
+  { name: 'Belt', icon: '➡️', cost: 0 }, { name: 'Junction', icon: '✳️', cost: 0 },
+  { name: 'Supply', icon: '📦', cost: 20 }, { name: 'Elf', icon: '🧝', cost: null },
+  { name: 'Carving Bench', icon: '🪚', cost: 0, size: '1×1' }, { name: 'Sewing Table', icon: '🧵', cost: 0, size: '2×1' },
+  { name: 'Assembly Table', icon: '🔨', cost: 0, size: '2×2' },
+];
+let activeTool = 0;
+const reward = o => Math.round(o.max - (o.max - o.min) * Math.min(1, o.t / o.dur));
+const canBuild = () => S.phase !== 'running';
+const playLabel = () => ({ between: `▶ Start round ${S.round}`, running: '⏸ Pause', paused: '▶ Resume' })[S.phase];
+function play() { S.phase = S.phase === 'running' ? 'paused' : 'running'; render(); }
+
+// ---------- fake world (isometric grid + a few buildings) ----------
+function iso(x, y) { return [(x - y) * 32, (x + y) * 16]; }
+function diamond(x, y, w, h, fill, id) {
+  const p = [iso(x, y), iso(x + w, y), iso(x + w, y + h), iso(x, y + h)].map(q => q.join(',')).join(' ');
+  return `<polygon ${id ? `data-sel="${id}" style="cursor:pointer"` : ''} points="${p}" fill="${fill}" stroke="#8a6a46" stroke-width="1.5"/>`;
+}
+function drawWorld() {
+  let s = '';
+  for (let x = -9; x < 10; x++) for (let y = -9; y < 10; y++) s += diamond(x, y, 1, 1, (x + y) % 2 ? '#d9ccb2' : '#e2d6bf');
+  for (let x = -3; x < 2; x++) s += diamond(x, 0, 1, 1, '#9b9b9b');
+  s += diamond(-7, -1, 3, 3, '#f2f2f2', 'supply');
+  s += diamond(2, -1, 2, 1, '#e7b9c8', 'workstation');
+  s += diamond(2, 0, 1, 1, '#4f9a3e'); s += diamond(3, 0, 1, 1, '#4f9a3e');
+  s += diamond(6, -2, 3, 3, '#c0392b');
+  document.getElementById('world').innerHTML = s;
+}
+document.getElementById('world').addEventListener('click', e => { const id = e.target.dataset.sel; if (id) { S.selected = id; render(); } });
+
+// ---------- shared bits (content only; each variant owns its layout) ----------
+function infoBody() {
+  if (S.selected === 'supply') return `
+    <h4>📦 Supply</h4>
+    <div>Makes: <select ${canBuild() ? '' : 'disabled'}><option>Timber</option><option selected>Cotton</option><option>Paint</option></select></div>
+    <div class="muted">1 item / s · outputs: middle of each side (2 of 4 used)</div>
+    <div class="muted">Delete refunds 20 cheer</div>`;
+  return `
+    <h4>🧵 Sewing Table <span class="muted">2×1</span></h4>
+    <div>Recipe: <select ${canBuild() ? '' : 'disabled'}><option>Fabric</option><option selected>Teddy Bear</option></select></div>
+    <div class="muted" style="margin:4px 0">Fabric ×1 + Cotton ×2 → Teddy Bear · 5 s with one Elf</div>
+    <div>Stock: Fabric 1/2 · Cotton <b>1</b>/4</div>
+    <div style="margin:4px 0">Elves: 🧝🧝 2/6</div>
+    <div class="bar"><i style="width:0%"></i></div>
+    <div class="status-bad">⚠ Missing ingredients: Cotton ×1</div>`;
+}
+function orderRow(o) {
+  return `<div style="margin-bottom:6px"><div>${o.icon} ${o.item} <b>${o.have}/${o.count}</b> · <span class="reward">${reward(o)}</span> <span class="muted">cheer (${o.max}→${o.min})</span></div>
+    <div class="bar"><i style="width:${o.have / o.count * 100}%"></i></div></div>`;
+}
+function toolCost(t) { return t.cost === null ? `${S.idleElves} idle` : t.cost ? `${t.cost} ✨` : 'free'; }
+
+// ---------- Variant A: classic strip (top HUD bar, bottom toolbar, docked right panel) ----------
+function VariantA() {
+  return `
+  <div class="paper" style="position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:20px;padding:8px 14px;border-radius:0">
+    <b style="font-size:18px">✨ ${S.cheer}</b>
+    <span>Round ${S.round} / ${S.rounds}</span>
+    <button class="btn" onclick="play()">${playLabel()}</button>
+    <div style="flex:1"></div>
+    ${S.orders.map(o => `<div style="width:220px">${orderRow(o)}</div>`).join('')}
+  </div>
+  <div class="paper ${canBuild() ? '' : 'disabled'}" style="position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:6px">
+    ${TOOLS.map((t, i) => `<div class="btn ${i === activeTool ? 'on' : ''}" onclick="activeTool=${i};render()" style="text-align:center;width:78px">
+      <div class="icon">${t.icon}</div><div style="font-size:11px">${t.name}</div><div class="key">[${i + 1}] ${toolCost(t)}</div></div>`).join('')}
+  </div>
+  ${canBuild() ? '' : `<div class="hint" style="position:absolute;bottom:140px;left:50%;transform:translateX(-50%)">Pause to build</div>`}
+  <div class="paper" style="position:absolute;top:70px;right:10px;width:280px;padding:10px">${infoBody()}</div>`;
+}
+
+// ---------- Variant B: one left sidebar holds everything; info pops over the building ----------
+function VariantB() {
+  return `
+  <div class="paper" style="position:absolute;top:0;bottom:0;left:0;width:230px;padding:12px;border-radius:0;display:flex;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:22px">✨ ${S.cheer}</b><span>Round ${S.round}/${S.rounds}</span></div>
+    <button class="btn" style="font-size:16px;padding:8px" onclick="play()">${playLabel()}</button>
+    <div>
+      <div class="muted">BUILD ${canBuild() ? '' : '<span class="hint">· Pause to build</span>'}</div>
+      <div class="${canBuild() ? '' : 'disabled'}">
+      ${TOOLS.map((t, i) => `<div class="btn ${i === activeTool ? 'on' : ''}" onclick="activeTool=${i};render()" style="display:flex;align-items:center;gap:8px;margin-top:4px;padding:3px 6px">
+        <span class="key">${i + 1}</span><span class="icon" style="width:26px;height:26px;font-size:16px">${t.icon}</span>
+        <span style="flex:1">${t.name}${t.size ? ` <span class="muted">${t.size}</span>` : ''}</span><span class="muted">${toolCost(t)}</span></div>`).join('')}
+      </div>
+      <button class="btn" style="margin-top:6px;width:100%" ${canBuild() ? '' : 'disabled'}>Hire Elf (${S.hireCost} ✨)</button>
+    </div>
+    <div style="margin-top:auto"><div class="muted">ORDERS · ROUND ${S.round}</div>${S.orders.map(orderRow).join('')}</div>
+  </div>
+  <div class="paper" style="position:absolute;top:${S.selected === 'supply' ? '34%' : '40%'};left:${S.selected === 'supply' ? '28%' : '58%'};width:250px;padding:10px">
+    <div style="position:absolute;top:-10px;left:20px;width:16px;height:16px;background:#fffaf0;border-left:2px solid #8a6a46;border-top:2px solid #8a6a46;transform:rotate(45deg)"></div>
+    ${infoBody()}</div>`;
+}
+
+// ---------- Variant C: gift-tag orders across the top, right icon rail, bottom sheet for info ----------
+function VariantC() {
+  return `
+  <div style="position:absolute;top:10px;left:10px;display:flex;gap:8px;align-items:center">
+    <div class="paper" style="padding:6px 12px;border-radius:999px"><b style="font-size:18px">✨ ${S.cheer}</b></div>
+  </div>
+  <div style="position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-start">
+    ${S.orders.map(o => `<div class="paper" style="width:130px;padding:8px;text-align:center;transform:rotate(${o.item.length % 2 ? -2 : 2}deg)">
+      <div style="font-size:30px">${o.icon}</div><div><b>${o.have}/${o.count}</b></div><div class="bar"><i style="width:${o.have / o.count * 100}%"></i></div>
+      <div class="reward" style="font-size:20px">${reward(o)}</div><div class="muted">${o.max} → ${o.min}</div></div>`).join('')}
+    <div class="paper" style="padding:8px;text-align:center"><div class="muted">ROUND</div><div style="font-size:26px;font-weight:700">${S.round}</div>
+      <button class="btn" onclick="play()" style="font-size:22px;width:48px;height:48px;border-radius:50%">${S.phase === 'running' ? '⏸' : '▶'}</button></div>
+  </div>
+  <div class="paper ${canBuild() ? '' : 'disabled'}" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:5px">
+    ${TOOLS.map((t, i) => `<div class="btn ${i === activeTool ? 'on' : ''}" title="${t.name}" onclick="activeTool=${i};render()" style="position:relative;padding:2px">
+      <div class="icon">${t.icon}</div><span class="key" style="position:absolute;top:0;left:3px">${i + 1}</span></div>`).join('')}
+  </div>
+  <div class="paper" style="position:absolute;right:62px;top:50%;transform:translateY(-50%);padding:6px 8px;white-space:nowrap">
+    ${canBuild() ? `<b>${TOOLS[activeTool].name}</b> <span class="muted">${toolCost(TOOLS[activeTool])}</span>${activeTool === 3 ? ` <button class="btn">Hire (${S.hireCost} ✨)</button>` : ''}` : '<span class="hint">Pause to build</span>'}
+  </div>
+  <div class="paper" style="position:absolute;left:10px;right:10px;bottom:56px;height:120px;padding:10px 14px;display:flex;gap:24px;border-radius:12px 12px 6px 6px">
+    <div style="flex:1;columns:2">${infoBody()}</div>
+  </div>`;
+}
+
+// ---------- Variant D: C, with the info panel as a left tab and a bottom factory bar (owner's pick) ----------
+let infoOpen = true;
+// D groups tools into categories; each opens a flyout of size variants and (later) upgraded versions
+const CATS = [
+  { name: 'Belts', icon: '➡️', items: [{ name: 'Belt', icon: '➡️', cost: 0 }, { name: 'Fast Belt', icon: '⏩', cost: 0, locked: true }] },
+  { name: 'Junction', icon: '✳️', items: [{ name: 'Junction', icon: '✳️', cost: 0 }] },
+  { name: 'Supply', icon: '📦', items: [{ name: 'Timber Supply', icon: '🪵', cost: 20, size: '3×3' }, { name: 'Cotton Supply', icon: '☁️', cost: 20, size: '3×3' }, { name: 'Paint Supply', icon: '🎨', cost: 20, size: '3×3' }] },
+  { name: 'Elf', icon: '🧝', items: [{ name: 'Place Elf', icon: '🧝', cost: null }] },
+  { name: 'Workstations', icon: '🛠', items: [{ name: 'Carving Bench', icon: '🪚', cost: 0, size: '1×1' }, { name: 'Sewing Table', icon: '🧵', cost: 0, size: '2×1' }, { name: 'Assembly Table', icon: '🔨', cost: 0, size: '2×2' }] },
+];
+let activeCat = 0, activeVar = 0;
+// pressing a category's number again cycles to its next unlocked entry
+function pickCat(i) {
+  if (i === activeCat) { const its = CATS[i].items; do { activeVar = (activeVar + 1) % its.length; } while (its[activeVar].locked && its.length > 1 && activeVar !== 0); }
+  else { activeCat = i; activeVar = 0; }
+  render();
+}
+function VariantD() {
+  return `
+  <div class="paper" style="position:absolute;top:0;left:0;right:0;height:34px;padding:0 12px;display:flex;align-items:center;gap:18px;border-radius:0;border-width:0 0 2px">
+    <b>✨ ${S.cheer}</b>
+    <span>Round <b>${S.round}</b> / ${S.rounds}</span>
+    <button class="btn" style="padding:1px 10px" onclick="play()">${playLabel()}</button>
+    <div style="flex:1"></div>
+    <span class="muted" title="later">⚙ Settings</span><span class="muted" title="later">🏠 Home</span>
+  </div>
+  <div style="position:absolute;top:44px;left:50%;transform:translateX(-50%);display:flex;gap:10px">
+    ${S.orders.map(o => `<div class="paper" style="width:130px;padding:8px;text-align:center;transform:rotate(${o.item.length % 2 ? -2 : 2}deg)">
+      <div style="font-size:30px">${o.icon}</div><div><b>${o.have}/${o.count}</b></div><div class="bar"><i style="width:${o.have / o.count * 100}%"></i></div>
+      <div class="reward" style="font-size:20px">${reward(o)}</div><div class="muted">${o.max} → ${o.min}</div></div>`).join('')}
+  </div>
+  <div class="paper ${canBuild() ? '' : 'disabled'}" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:4px;padding:5px">
+    ${CATS.map((c, i) => `<div class="btn ${i === activeCat ? 'on' : ''}" title="${c.name}" onclick="pickCat(${i})" style="position:relative;padding:2px">
+      <div class="icon">${c.icon}</div><span class="key" style="position:absolute;top:0;left:3px">${i + 1}</span>
+      ${c.items.length > 1 ? '<span class="key" style="position:absolute;bottom:0;left:3px">◀</span>' : ''}</div>`).join('')}
+  </div>
+  ${canBuild()
+    ? `<div class="paper" style="position:absolute;right:62px;top:50%;transform:translateY(-50%);padding:6px;display:flex;flex-direction:column;gap:4px;min-width:190px">
+        <div class="muted">${CATS[activeCat].name.toUpperCase()}</div>
+        ${CATS[activeCat].items.map((t, j) => `<div class="btn ${j === activeVar ? 'on' : ''} ${t.locked ? 'disabled' : ''}" onclick="activeVar=${j};render()" style="display:flex;gap:8px;align-items:center;padding:3px 6px">
+          <span class="icon" style="width:26px;height:26px;font-size:16px">${t.icon}</span>
+          <span style="flex:1">${t.name}${t.size ? ` <span class="muted">${t.size}</span>` : ''}</span>
+          <span class="muted">${t.locked ? '🔒 later' : toolCost(t)}</span></div>`).join('')}
+      </div>`
+    : `<div class="paper" style="position:absolute;right:62px;top:50%;transform:translateY(-50%);padding:6px 8px"><span class="hint">Pause to build</span></div>`}
+  ${infoOpen
+    ? `<div class="paper" style="position:absolute;left:0;top:50%;transform:translateY(-50%);max-height:calc(100% - 200px);width:200px;padding:10px;border-radius:0 8px 8px 0;border-left:0;overflow:auto">
+         <button class="btn" style="position:absolute;top:6px;right:6px;padding:0 6px" onclick="infoOpen=false;render()">◀</button>${infoBody()}</div>`
+    : `<div class="paper" style="position:absolute;left:0;top:50%;transform:translateY(-50%);padding:10px 6px;border-radius:0 8px 8px 0;border-left:0;writing-mode:vertical-rl;cursor:pointer" onclick="infoOpen=true;render()">ℹ Info</div>`}
+  <div class="paper" style="position:absolute;left:10px;right:10px;bottom:56px;padding:8px 14px;display:flex;gap:28px;align-items:center;border-radius:10px">
+    <div><div class="muted">ELVES</div><b>🧝 ${S.idleElves} idle</b> <span class="muted">· 5 hired · 4 working</span></div>
+    <button class="btn" ${canBuild() ? '' : 'disabled'}>Hire Elf (${S.hireCost} ✨)</button>
+    <div style="border-left:2px solid #eadbc0;height:34px"></div>
+    <div><div class="muted">FACTORY</div>📦 2 Supplies · 🛠 3 Workstations · ✳️ 1 Junction · ➡️ 23 Belts</div>
+    <div class="status-bad" style="cursor:pointer" onclick="S.selected='workstation';infoOpen=true;render()">⚠ 1 Workstation stuck</div>
+    <div style="margin-left:auto"><div class="muted">THIS ROUND</div>🎁 20 delivered · ⏱ 0:42</div>
+  </div>`;
+}
+document.getElementById('world').addEventListener('click', e => { if (e.target.dataset.sel) { infoOpen = true; render(); } });
+
+// ---------- switcher ----------
+const VARIANTS = { A: ['Classic strip', VariantA], B: ['Sidebar', VariantB], C: ['Gift tags + rail', VariantC], D: ['C + left info tab + factory bar', VariantD] };
+const keys = Object.keys(VARIANTS);
+let current = new URLSearchParams(location.search).get('variant') || 'A';
+if (!VARIANTS[current]) current = 'A';
+function go(d) {
+  current = keys[(keys.indexOf(current) + d + keys.length) % keys.length];
+  const u = new URL(location); u.searchParams.set('variant', current); history.replaceState(null, '', u);
+  render();
+}
+function cycleState() { S.phase = { between: 'running', running: 'paused', paused: 'between' }[S.phase]; render(); }
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+document.getElementById('state').onclick = cycleState;
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea,select,[contenteditable]')) return;
+  if (e.key === 'ArrowLeft') go(-1);
+  if (e.key === 'ArrowRight') go(1);
+  if (e.key === 's' || e.key === 'S') cycleState();
+  if (e.key === ' ') { e.preventDefault(); play(); }
+  if (current === 'D' && e.key >= '1' && e.key <= '5' && canBuild()) { pickCat(+e.key - 1); return; }
+  if (e.key >= '1' && e.key <= '7' && canBuild()) { activeTool = +e.key - 1; render(); }
+});
+
+function render() {
+  document.getElementById('ui').innerHTML = VARIANTS[current][1]();
+  document.getElementById('label').textContent = `${current} (${VARIANTS[current][0]})`;
+  document.getElementById('state').textContent = `state: ${{ between: 'Between rounds', running: 'Running', paused: 'Paused' }[S.phase]} [S]`;
+}
+// while running, order rewards slide from max to min (sped up 5× so you can see it)
+setInterval(() => { if (S.phase === 'running') { S.orders.forEach(o => o.t += 0.5); render(); } }, 100);
+drawWorld();
+render();
+</script>
+</body>
+</html>
