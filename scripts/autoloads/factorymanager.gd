@@ -23,7 +23,7 @@ var camera: Camera3D
 var grid_map: GridMap: set = set_grid_map
 var occupied_cells: Dictionary
 var objects: Node3D
-var selected_worker: Worker
+var selected_worker: Worker = WOOD_CARVER
 
 
 func set_grid_map(value: GridMap):
@@ -47,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if is_cell_occupied(selected_cell):
 			if selected_object == FactoryObject.None:
 				world_object_selected.emit(occupied_cells[selected_cell])
-		else:
+		elif can_place():
 			create_selected_object(selected_cell)
 
 func find_snapped_mouse_pos() -> Vector3:
@@ -84,14 +84,16 @@ func create_selected_object(selected_cell: Vector2i):
 		FactoryObject.Elf:
 			var new_elf: Elf = ELF.instantiate()
 			objects.add_child(new_elf)
-			new_elf.worker = selected_worker
+			# Keep the elf scene's default worker if none has been picked.
+			if selected_worker:
+				new_elf.worker = selected_worker
 			new_elf.global_position = find_snapped_mouse_pos()
 			new_elf.rotation.y = rot
 			occupied_cells[selected_cell] = new_elf
 		FactoryObject.Store:
 			var selected_cells = get_neighbours(selected_cell,1)
 			for cell in selected_cells:
-				if is_cell_occupied(cell): return
+				if not is_cell_buildable(cell): return
 				
 			var new_store: Node3D = STORE.instantiate()
 			objects.add_child(new_store)
@@ -119,6 +121,10 @@ func is_cell_occupied(cell:Vector2i) -> Variant:
 		return null
 	return occupied_cells[cell]
 
+##Returns true if the cell is part of the grid and nothing is built on it
+func is_cell_buildable(cell: Vector2i) -> bool:
+	return cell in occupied_cells and occupied_cells[cell] == null
+
 func can_place() -> bool:
 	var selected_cells = []
 	if selected_object == FactoryObject.Store:
@@ -127,7 +133,7 @@ func can_place() -> bool:
 		selected_cells = [find_mouse_grid_pos()]
 	
 	for cell in selected_cells:
-		if is_cell_occupied(cell):
+		if not is_cell_buildable(cell):
 			return false
 	
 	return true

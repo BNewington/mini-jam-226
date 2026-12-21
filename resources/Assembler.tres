@@ -11,6 +11,6 @@ metadata/_custom_type_script = "uid://rq53fkws5rix"
 
 [resource]
 script = ExtResource("2_wyynx")
-name = "Assember"
+name = "Assembler"
 recipes = Array[ExtResource("1_tdfwd")]([SubResource("Resource_87fwm")])
 metadata/_custom_type_script = "uid://d2vo5adryv08a"

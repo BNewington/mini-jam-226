@@ -9,11 +9,20 @@ var worker: Worker : set = set_worker
 
 func set_worker(value: Worker) -> void:
 	worker = value
-	subtitle.text = worker.name
 	recipe_select.clear()
+	for ingredient_label in ingredients.get_children():
+		ingredient_label.queue_free()
+	if worker == null:
+		subtitle.text = "No worker"
+		requires.hide()
+		return
+	subtitle.text = worker.name
 	for recipe in worker.recipes:
 		recipe_select.add_item(Item.Type.keys()[recipe.output].capitalize())
-	_on_recipe_select_item_selected(0)
+	if worker.recipes.is_empty():
+		requires.hide()
+	else:
+		_on_recipe_select_item_selected(0)
 
 
 func _on_recipe_select_item_selected(index: int) -> void:
@@ -26,5 +35,5 @@ func _on_recipe_select_item_selected(index: int) -> void:
 			var new_label = Label.new()
 			ingredients.add_child(new_label)
 			new_label.text = Item.Type.keys()[input].capitalize()
-			new_label.set("theme_override_font_sizes/font_size", 12)
+			new_label.add_theme_font_size_override("font_size", 12)
 			new_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
