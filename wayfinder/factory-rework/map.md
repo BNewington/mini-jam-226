@@ -27,7 +27,7 @@ Decided while charting (the starting point for every ticket):
 - **Workstation stock:** it holds each ingredient of its chosen recipe, up to twice what one craft uses, and crafts once everything is in. Items it can't take wait on the belt and block it.
 - Deleting a workstation sends its elves back to the pool and loses its stored ingredients.
 - **Junction** (1×1, replaces Splitter and Merger; see [Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md)): inputs taken in turn, outputs fed in turn.
-- **Santa's Sleigh**: one, 3×3, already placed, can't be moved or deleted, takes items from any side. Every delivered item earns Christmas Cheer, more for complex items. Orders come from a fixed hand-written list, up to 3 open at a time, with a cheer bonus for finishing one. You start with enough cheer for one Supply and a couple of elves.
+- **Santa's Sleigh**: one, 3×3, already placed, can't be moved or deleted, takes items from any side. Only Orders earn Christmas Cheer, grouped into Rounds (revised by [Rounds and play/pause](tickets/08-rounds-and-play-pause.md); originally every delivered item earned cheer). You start with enough cheer for one Supply and a couple of elves.
 - Belts and workstations are free.
 - **Controls:** R rotates; mouse wheel zooms; WASD or middle-drag pans; Q/E turns the camera 90°; right-click deletes; click-drag lays a line of belts.
 - **UI:** a build toolbar with icons and number hotkeys, an info panel for every building, and a HUD with cheer, delivered counts and orders.
@@ -42,11 +42,12 @@ Decided while charting (the starting point for every ticket):
 - [Starting content draft](tickets/04-starting-content-draft.md): 3 raw materials, 6 crafted items, 3 workstation kinds all available from the start, a 10-order list; the Supply stays 3×3 with one output per side; numbers left to balancing.
 - [Building base and grid ownership](tickets/05-building-base-and-grid-ownership.md): a `Building` base (kind, origin, facing, `tick`/`can_accept`/`accept`, `can_connect`), connections only through belts, a cell→Building-or-Elf grid, and `FactoryManager` split into `Grid`, `GameState`, `Simulation` and `BuildController`.
 - [Workstation and elf behaviour details](tickets/06-workstation-and-elf-behaviour.md): a craft starts with a full set of ingredients and an empty output slot, each Elf adds 1 progress per tick, ingredients are taken at the end, one output slot, recipe changes keep shared stock, and five statuses show why it's stuck.
+- [Rounds and play/pause](tickets/08-rounds-and-play-pause.md): a Round runs until its own Orders are filled, then the factory is cleared; Space plays/pauses; build only while paused or between rounds; only Orders earn cheer, sliding from max to min over a timer; generated rounds follow the hand-written six.
 
 ## Not yet specified
 
-- **UI layout:** how the toolbar, info panels and HUD look and fit together. Needs content and workstation behaviour settled first.
-- **Balancing and pacing:** the order list, cheer values and costs as one curve: how fast the game ramps up and when each workstation kind becomes needed.
+- **UI layout:** how the toolbar, info panels and HUD look and fit together. Content, workstation behaviour and rounds are settled; it still waits on the build tools.
+- **Balancing and pacing:** the rounds, Order rewards (max, min, duration), the generated-round formula and costs as one curve: how fast the game ramps up and when each workstation kind becomes needed.
 - **Build order:** the final step-by-step order to build everything, once the decisions are in.
 
 ## Out of scope

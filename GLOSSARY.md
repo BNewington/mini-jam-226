@@ -31,7 +31,7 @@ What sort of Workstation it is, such as a Carving Bench, which fixes its size an
 _Avoid_: Worker, workstation type
 
 **Santa's Sleigh**:
-The building finished items are delivered into, earning Christmas Cheer and filling Orders.
+The building finished items are delivered into to fill Orders.
 _Avoid_: Sink, delivery point, store
 
 ### Production
@@ -50,8 +50,12 @@ _Avoid_: Worker
 ### Progress
 
 **Christmas Cheer**:
-The currency spent on hiring Elves and placing Supplies.
+The currency earned by filling Orders and spent on hiring Elves and placing Supplies.
 _Avoid_: Money, gold, points
 
 **Order**:
-A request for a number of a specific item to be delivered to Santa's Sleigh.
+A request, part of a Round, for a number of a specific item to be delivered to Santa's Sleigh; it pays less Christmas Cheer the longer it takes.
+
+**Round**:
+A stretch of play in which the factory runs until all of that Round's Orders are filled; building happens between Rounds or while paused.
+_Avoid_: Wave, level

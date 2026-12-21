@@ -22,3 +22,7 @@ Grilled with the owner, 2026-12-21. Scripts go in `resources/`, content `.tres` 
 - **Elves** aren't a `BuildingKind`: hiring isn't placing a building, so the Elf toolbar entry is separate.
 - **`GameContent`** (`data/game_content.tres`, loaded through one `const` preload, no folder scanning): `items`, `raw_materials` (what a Supply can make), `toolbar: Array[BuildingKind]` in hotkey order, `starting_cheer`, `elf_hire_cost`, `orders: Array[Order]` in the order they are given out.
 - **`Order`** (inline sub-resources in `game_content.tres`): `item: ItemType`, `count: int`, `bonus_cheer: int`.
+
+## Revised later
+
+[Rounds and play/pause](08-rounds-and-play-pause.md): `ItemType.cheer_value` became `value` (used only to price Orders; delivering items earns nothing), `GameContent.orders` became `rounds: Array[RoundOrders]`, and `Order` now holds `item`, `count`, `max_cheer`, `min_cheer`, `duration_seconds`.

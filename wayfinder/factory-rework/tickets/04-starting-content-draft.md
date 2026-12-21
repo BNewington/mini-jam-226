@@ -40,3 +40,7 @@ Prototyped with the owner, 2026-12-21. The draft is kept on the throwaway branch
 **Game content:** `starting_cheer` 40, `elf_hire_cost` 10; toolbar order Belt, Junction, Supply, (Elf), Carving Bench, Sewing Table, Assembly Table.
 
 **Orders** (item × count, bonus): Wooden Rod ×10, 20 · Wooden Box ×5, 25 · Fabric ×10, 30 · Teddy Bear ×5, 50 · Wooden Rod ×25, 40 · Toy Train ×3, 80 · Teddy Bear ×15, 100 · Rag Doll ×5, 120 · Toy Train ×10, 200 · Rag Doll ×15, 300.
+
+## Revised later
+
+[Rounds and play/pause](08-rounds-and-play-pause.md): item cheer values are now each item's `value` (used only to price Orders), and the 10 Orders are regrouped into 6 hand-written rounds, after which rounds are generated.
