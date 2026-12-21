@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://7nb255xv1lvs"]
+
+[ext_resource type="Script" uid="uid://cl1f4osi8jlq7" path="res://scenes/elf_info_panel.gd" id="1_bcstx"]
+
+[node name="ElfInfoPanel" type="Control" unique_id=2094314453]
+custom_minimum_size = Vector2(100, 200)
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+script = ExtResource("1_bcstx")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=2022151864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1461198020]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=767144648]
+layout_mode = 2
+alignment = 1
+
+[node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=641942688]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Elf"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1326197881]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Carver"
+horizontal_alignment = 1
+
+[node name="Making" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1616456660]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "
+Making"
+horizontal_alignment = 1
+
+[node name="RecipeSelect" type="OptionButton" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1030178807]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+alignment = 1
+autowrap_mode = 2
+fit_to_longest_item = false
+
+[node name="Requires" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1651768379]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "
+Requires"
+horizontal_alignment = 1
+
+[node name="Ingredients" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1679568672]
+layout_mode = 2
+
+[node name="Padding" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2144966443]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "
+"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1795718007]
+layout_mode = 2
+text = "Sell"
+
+[connection signal="item_selected" from="PanelContainer/MarginContainer/VBoxContainer/RecipeSelect" to="." method="_on_recipe_select_item_selected"]

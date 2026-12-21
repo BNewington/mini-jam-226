@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://ba61pn50mp141"]
+
+[ext_resource type="Script" uid="uid://c5al5na0h2i7t" path="res://addons/shape_rect/shape_rect.gd" id="1_n61cy"]
+[ext_resource type="Texture2D" uid="uid://dftk0xoinbrsr" path="res://assets/paper.png" id="2_00frt"]
+
+[node name="SelectArrow" type="Control" unique_id=426290701]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=1461741782]
+custom_minimum_size = Vector2(512, 512)
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 320.0
+border_width = 5.0
+
+[node name="ShapeRect" type="Control" parent="." unique_id=773361399]
+anchors_preset = 0
+offset_left = 42.0
+offset_top = 47.0
+offset_right = 465.0
+offset_bottom = 470.0
+mouse_filter = 1
+script = ExtResource("1_n61cy")
+shape = 26
+texture = ExtResource("2_00frt")
+outline_width = 3.6
+antialiased = false
+metadata/_custom_type_script = "uid://c5al5na0h2i7t"

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bsrnl2bqiteyw"]
+
+[ext_resource type="Script" uid="uid://dw5f7h45qb0h0" path="res://scenes/object_preview.gd" id="1_51dnu"]
+[ext_resource type="ArrayMesh" uid="uid://cygx0pxnki3ua" path="res://assets/belt.obj" id="2_afris"]
+[ext_resource type="Texture2D" uid="uid://djuvn04nq6cvo" path="res://assets/belt_1.png" id="2_ta1rv"]
+[ext_resource type="PackedScene" uid="uid://bfr034wkbltbp" path="res://scenes/2d_model.tscn" id="3_uibct"]
+[ext_resource type="PackedScene" uid="uid://ba61pn50mp141" path="res://scenes/select_arrow.tscn" id="5_ojuja"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y31da"]
+transparency = 1
+albedo_color = Color(0, 0.6442857, 1, 0.43529412)
+albedo_texture = ExtResource("2_ta1rv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uibct"]
+transparency = 1
+albedo_color = Color(1, 0, 0.07939434, 0.43529412)
+albedo_texture = ExtResource("2_ta1rv")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_afris"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojuja"]
+transparency = 1
+albedo_color = Color(0, 0.86821365, 1, 0.3254902)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ta1rv"]
+transparency = 1
+albedo_color = Color(1, 0.04983908, 0, 0.3254902)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_y31da"]
+viewport_path = NodePath("SubViewport2")
+
+[node name="ObjectPreview" type="Node3D" unique_id=92789505]
+script = ExtResource("1_51dnu")
+
+[node name="Belt" type="Node3D" parent="." unique_id=1659248944]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+visible = false
+
+[node name="BeltValid" type="MeshInstance3D" parent="Belt" unique_id=291210654 groups=["valid"]]
+visible = false
+material_override = SubResource("StandardMaterial3D_y31da")
+mesh = ExtResource("2_afris")
+
+[node name="BeltInvalid" type="MeshInstance3D" parent="Belt" unique_id=864373797 groups=["invalid"]]
+visible = false
+material_override = SubResource("StandardMaterial3D_uibct")
+mesh = ExtResource("2_afris")
+
+[node name="Elf" type="Node3D" parent="." unique_id=1617625210]
+visible = false
+
+[node name="ElfValid" type="Sprite3D" parent="Elf" unique_id=648185142 groups=["valid"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95149946, 0)
+modulate = Color(0, 0.7176471, 1, 0.54901963)
+billboard = 2
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_afris")
+
+[node name="ElfInvalid" type="Sprite3D" parent="Elf" unique_id=1931241833 groups=["invalid"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95149946, 0)
+visible = false
+modulate = Color(1, 0, 0.089118004, 0.54901963)
+billboard = 2
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_afris")
+
+[node name="Workstation" type="CSGBox3D" parent="Elf" unique_id=721502677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+size = Vector3(1, 0.9, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Elf/Workstation" unique_id=1539997852]
+operation = 2
+size = Vector3(0.8, 1, 0.8)
+
+[node name="Store" type="Node3D" parent="." unique_id=1826816234]
+visible = false
+
+[node name="StoreValid" type="CSGCylinder3D" parent="Store" unique_id=1753917153 groups=["valid"]]
+radius = 1.5
+height = 1.0
+sides = 16
+material = SubResource("StandardMaterial3D_ojuja")
+
+[node name="StoreInvalid" type="CSGCylinder3D" parent="Store" unique_id=1003954733 groups=["invalid"]]
+visible = false
+radius = 1.5
+height = 1.0
+sides = 16
+material = SubResource("StandardMaterial3D_ta1rv")
+
+[node name="Select" type="Sprite3D" parent="." unique_id=1273809124]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+visible = false
+billboard = 1
+texture = SubResource("ViewportTexture_y31da")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=542626604]
+transparent_bg = true
+size = Vector2i(320, 320)
+
+[node name="2DModel" parent="SubViewport" unique_id=30872977 instance=ExtResource("3_uibct")]
+
+[node name="SubViewport2" type="SubViewport" parent="." unique_id=1477176826]
+transparent_bg = true
+
+[node name="SelectArrow" parent="SubViewport2" unique_id=426290701 instance=ExtResource("5_ojuja")]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bdoe2lswd1m5v"]
+
+[ext_resource type="Script" uid="uid://dvhvtdab48w34" path="res://scenes/belt_segment.gd" id="1_x6bkl"]
+[ext_resource type="ArrayMesh" uid="uid://cygx0pxnki3ua" path="res://assets/belt.obj" id="2_x6bkl"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oakn2"]
+size = Vector3(0.9, 1, 0.9)
+
+[node name="BeltSegment" type="Node3D" unique_id=1659749540]
+script = ExtResource("1_x6bkl")
+
+[node name="Belt" type="MeshInstance3D" parent="." unique_id=995877233]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+mesh = ExtResource("2_x6bkl")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1308802704]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1042164974]
+shape = SubResource("BoxShape3D_oakn2")

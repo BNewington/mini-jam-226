@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://wfna88xuax8m"]
+
+[ext_resource type="Script" uid="uid://bbyvlnip7yjms" path="res://scenes/elf.gd" id="1_8njuj"]
+[ext_resource type="PackedScene" uid="uid://bfr034wkbltbp" path="res://scenes/2d_model.tscn" id="1_apm6r"]
+[ext_resource type="Resource" uid="uid://dbw61xux2akyq" path="res://resources/Assembler.tres" id="2_87fwm"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8njuj"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8njuj"]
+
+[node name="Elf" type="Node3D" unique_id=1731462526]
+script = ExtResource("1_8njuj")
+worker = ExtResource("2_87fwm")
+processing_time = 1.0
+
+[node name="ElfSprite" type="Sprite3D" parent="." unique_id=1506786412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95149946, 0)
+billboard = 2
+shaded = true
+alpha_cut = 2
+texture = SubResource("ViewportTexture_8njuj")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=1063613623]
+transparent_bg = true
+size = Vector2i(320, 320)
+
+[node name="2DModel" parent="SubViewport" unique_id=30872977 instance=ExtResource("1_apm6r")]
+
+[node name="Workstation" type="CSGBox3D" parent="." unique_id=658326569]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+size = Vector3(1, 0.9, 1)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Workstation" unique_id=1911764230]
+operation = 2
+size = Vector3(0.8, 1, 0.8)
+
+[node name="Area3D" type="Area3D" parent="Workstation" unique_id=507563649]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Workstation/Area3D" unique_id=1941057791]
+shape = SubResource("BoxShape3D_8njuj")
+
+[connection signal="area_entered" from="Workstation/Area3D" to="." method="_on_area_3d_area_entered"]

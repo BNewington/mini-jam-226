@@ -1,0 +1,7 @@
+newmtl polydoodle_mat1
+Ka 1.000 1.000 1.000
+Kd 1.000 1.000 1.000
+d 1.000
+illum 1
+map_Kd belt_1.png
+

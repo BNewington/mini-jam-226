@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://mj0aplotwhh4"]
+
+[ext_resource type="Script" uid="uid://b5tn0w2yleqfe" path="res://scenes/item.gd" id="1_4gq7n"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_4gq7n"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_atuvt"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Item" type="Node3D" unique_id=1844458650]
+script = ExtResource("1_4gq7n")
+
+[node name="Mesh" type="Node3D" parent="." unique_id=1632216853]
+
+[node name="TimberMesh" type="CSGBox3D" parent="Mesh" unique_id=1012370946]
+visible = false
+size = Vector3(0.3, 0.3, 0.6)
+
+[node name="WoodenBoxMesh" type="MeshInstance3D" parent="Mesh" unique_id=1085932905]
+visible = false
+mesh = SubResource("BoxMesh_4gq7n")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1638135765]
+collision_layer = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=951866630]
+shape = SubResource("BoxShape3D_atuvt")
+
+[node name="Timer" type="Timer" parent="." unique_id=972175798]
+wait_time = 0.1
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="move"]

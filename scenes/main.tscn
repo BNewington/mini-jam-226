@@ -1,6 +1,13 @@
 [gd_scene format=3 uid="uid://bp4scipr0gan5"]
 
-[ext_resource type="PackedScene" uid="uid://by2b6ai54re71" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://dftk0xoinbrsr" path="res://assets/paper.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://dqvxyag7im3fc" path="res://scenes/main.gd" id="1_tbgi4"]
+[ext_resource type="Script" uid="uid://b0b8u65fskevv" path="res://scenes/camera_3d.gd" id="2_tbgi4"]
+[ext_resource type="MeshLibrary" uid="uid://dwe1o66hbx8w1" path="res://assets/meshlib.meshlib" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bsrnl2bqiteyw" path="res://scenes/object_preview.tscn" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://70uhnlx8yviq" path="res://scenes/ui.gd" id="6_o6xl0"]
+[ext_resource type="Theme" uid="uid://g3liab75e04c" path="res://assets/main_theme.tres" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://7nb255xv1lvs" path="res://scenes/elf_info_panel.tscn" id="7_tipki"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_o5qli"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,19 +20,224 @@ sky_material = SubResource("ProceduralSkyMaterial_o5qli")
 background_mode = 2
 sky = SubResource("Sky_0wfyh")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sgp6g"]
+albedo_color = Color(0.5416666, 0.5358707, 0.4109756, 1)
+albedo_texture = ExtResource("1_o5qli")
+
 [node name="Main" type="Node3D" unique_id=1851150425]
+script = ExtResource("1_tbgi4")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=883995226]
 environment = SubResource("Environment_sugp2")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2039695520]
-transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+transform = Transform3D(-0.8660255, -0.43301287, 0.25000006, 0.3228476, -0.102473736, 0.9408873, -0.3817978, 0.89554405, 0.22854203, 0, 0, 0)
 shadow_enabled = true
 
 [node name="Floor" type="CSGBox3D" parent="." unique_id=1086182909]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5905931, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5166769, 0.5756538, 0.020355225)
 use_collision = true
-size = Vector3(100, 0.02, 100)
+size = Vector3(19.6333, 0.02, 18.648987)
+material = SubResource("StandardMaterial3D_sgp6g")
 
-[node name="Player" parent="." unique_id=1514030714 instance=ExtResource("1_o5qli")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52687466, 0)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1808682652]
+unique_name_in_owner = true
+transform = Transform3D(0.81915206, -0.4055798, 0.40557978, 0, 0.70710677, 0.7071068, -0.57357645, -0.579228, 0.5792279, 6.1324778, 9.156579, 7.1853285)
+projection = 1
+size = 20.513
+script = ExtResource("2_tbgi4")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1175087124]
+mesh_library = ExtResource("3_tbgi4")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(8, 8, 524288, 7, 8, 524288, 7, 7, 524288, 6, 7, 524288, 5, 7, 524288, 5, 6, 524288, 4, 5, 524288, 3, 5, 524288, 3, 4, 524288, 2, 4, 524288, 1, 3, 524288, 0, 3, 524288, 0, 2, 524288, 65535, 2, 524288, 65535, 1, 524288, 65534, 1, 524288, 65533, 0, 524288, 65532, 0, 524288, 65532, 65535, 524288, 6, 8, 524288, 5, 8, 524288, 4, 8, 524288, 3, 8, 524288, 2, 8, 524288, 1, 8, 524288, 0, 8, 524288, 65535, 8, 524288, 65534, 8, 524288, 65533, 8, 524288, 65532, 7, 524288, 65531, 7, 524288, 65530, 7, 524288, 65530, 8, 524288, 65529, 8, 524288, 65532, 8, 524288, 65531, 8, 524288, 65528, 8, 524288, 65527, 8, 524288, 65527, 7, 524288, 65527, 6, 524288, 65527, 5, 524288, 65527, 4, 524288, 65528, 4, 524288, 65528, 3, 524288, 8, 7, 524288, 8, 6, 524288, 8, 5, 524288, 8, 4, 524288, 7, 4, 524288, 7, 3, 524288, 8, 3, 524288, 8, 2, 524288, 8, 1, 524288, 8, 0, 524288, 8, 65535, 524288, 8, 65534, 524288, 7, 6, 524288, 6, 6, 524288, 4, 6, 524288, 3, 6, 524288, 2, 6, 524288, 3, 7, 524288, 4, 7, 524288, 2, 7, 524288, 1, 6, 524288, 0, 6, 524288, 65535, 6, 524288, 65534, 6, 524288, 65534, 5, 524288, 65533, 5, 524288, 65532, 5, 524288, 65531, 5, 524288, 65532, 6, 524288, 65533, 6, 524288, 65534, 7, 524288, 65535, 7, 524288, 0, 7, 524288, 1, 7, 524288, 65533, 7, 524288, 65529, 7, 524288, 65528, 7, 524288, 65528, 6, 524288, 65529, 6, 524288, 65530, 6, 524288, 65531, 6, 524288, 65528, 5, 524288, 65529, 5, 524288, 65530, 5, 524288, 2, 5, 524288, 1, 5, 524288, 0, 5, 524288, 65535, 5, 524288, 65535, 4, 524288, 7, 5, 524288, 6, 4, 524288, 5, 4, 524288, 5, 5, 524288, 6, 5, 524288, 4, 3, 524288, 3, 3, 524288, 5, 3, 524288, 4, 4, 524288, 1, 4, 524288, 0, 4, 524288, 65535, 3, 524288, 65534, 3, 524288, 65534, 4, 524288, 65533, 4, 524288, 65532, 3, 524288, 65531, 3, 524288, 65530, 3, 524288, 65530, 4, 524288, 65531, 4, 524288, 65532, 4, 524288, 65529, 4, 524288, 65529, 3, 524288, 65529, 2, 524288, 65530, 2, 524288, 65533, 3, 524288, 65533, 2, 524288, 65534, 2, 524288, 1, 2, 524288, 2, 2, 524288, 3, 2, 524288, 2, 3, 524288, 5, 2, 524288, 6, 2, 524288, 7, 2, 524288, 7, 1, 524288, 7, 0, 524288, 7, 65535, 524288, 6, 65535, 524288, 6, 0, 524288, 6, 1, 524288, 6, 3, 524288, 4, 2, 524288, 4, 1, 524288, 4, 0, 524288, 4, 65535, 524288, 5, 65535, 524288, 5, 0, 524288, 5, 1, 524288, 4, 65534, 524288, 2, 0, 524288, 1, 0, 524288, 0, 0, 524288, 0, 1, 524288, 1, 1, 524288, 2, 1, 524288, 3, 1, 524288, 65532, 2, 524288, 65531, 2, 524288, 65527, 3, 524288, 65527, 2, 524288, 65527, 1, 524288, 65527, 0, 524288, 65527, 65535, 524288, 65527, 65534, 524288, 65527, 65533, 524288, 65527, 65532, 524288, 65527, 65531, 524288, 65527, 65530, 524288, 65527, 65529, 524288, 65527, 65528, 524288, 65527, 65527, 524288, 65528, 65527, 524288, 65529, 65527, 524288, 65530, 65527, 524288, 65531, 65527, 524288, 65532, 65527, 524288, 65533, 65527, 524288, 65534, 65527, 524288, 65535, 65527, 524288, 0, 65527, 524288, 1, 65527, 524288, 2, 65527, 524288, 3, 65527, 524288, 4, 65527, 524288, 5, 65527, 524288, 6, 65527, 524288, 7, 65527, 524288, 8, 65527, 524288, 8, 65528, 524288, 8, 65529, 524288, 8, 65530, 524288, 8, 65531, 524288, 8, 65532, 524288, 9, 7, 524288, 9, 6, 524288, 9, 5, 524288, 9, 4, 524288, 9, 3, 524288, 9, 8, 524288, 9, 0, 524288, 9, 1, 524288, 9, 2, 524288, 9, 65535, 524288, 9, 65534, 524288, 9, 65533, 524288, 9, 65532, 524288, 9, 65528, 524288, 9, 65529, 524288, 9, 65530, 524288, 9, 65531, 524288, 9, 65527, 524288, 2, 65535, 524288, 3, 0, 524288, 5, 65534, 524288, 5, 65533, 524288, 6, 65533, 524288, 6, 65532, 524288, 7, 65533, 524288, 7, 65534, 524288, 8, 65533, 524288, 6, 65534, 524288, 6, 65531, 524288, 7, 65531, 524288, 7, 65532, 524288, 7, 65529, 524288, 6, 65529, 524288, 6, 65528, 524288, 5, 65528, 524288, 4, 65528, 524288, 7, 65528, 524288, 7, 65530, 524288, 5, 65531, 524288, 5, 65532, 524288, 6, 65530, 524288, 5, 65529, 524288, 4, 65529, 524288, 3, 65529, 524288, 2, 65528, 524288, 1, 65528, 524288, 0, 65528, 524288, 65535, 65528, 524288, 65534, 65528, 524288, 65533, 65528, 524288, 65532, 65529, 524288, 65531, 65529, 524288, 65530, 65529, 524288, 65529, 65529, 524288, 65528, 65528, 524288, 65528, 65529, 524288, 65528, 65530, 524288, 65528, 65531, 524288, 65528, 65532, 524288, 65528, 65533, 524288, 65528, 65534, 524288, 65528, 65535, 524288, 65528, 0, 524288, 65528, 1, 524288, 65528, 2, 524288, 65529, 1, 524288, 65529, 0, 524288, 65529, 65535, 524288, 65529, 65534, 524288, 65529, 65533, 524288, 65529, 65532, 524288, 65529, 65531, 524288, 65529, 65530, 524288, 65529, 65528, 524288, 65530, 65528, 524288, 65531, 65528, 524288, 65532, 65528, 524288, 65533, 65529, 524288, 65532, 65530, 524288, 65531, 65530, 524288, 65531, 65531, 524288, 65530, 65531, 524288, 65530, 65532, 524288, 65530, 65533, 524288, 65530, 65534, 524288, 65530, 65535, 524288, 65530, 0, 524288, 65530, 1, 524288, 65531, 1, 524288, 65531, 0, 524288, 65531, 65535, 524288, 65531, 65534, 524288, 65531, 65533, 524288, 65531, 65532, 524288, 65530, 65530, 524288, 65532, 1, 524288, 65533, 1, 524288, 65534, 0, 524288, 65533, 65535, 524288, 65533, 65534, 524288, 65533, 65533, 524288, 65532, 65533, 524288, 65532, 65532, 524288, 65532, 65534, 524288, 65532, 65531, 524288, 65534, 65535, 524288, 65534, 65534, 524288, 65534, 65533, 524288, 65534, 65532, 524288, 65534, 65531, 524288, 65534, 65530, 524288, 65534, 65529, 524288, 65533, 65532, 524288, 65533, 65531, 524288, 65533, 65530, 524288, 65535, 0, 524288, 65535, 65535, 524288, 65535, 65534, 524288, 65535, 65533, 524288, 65535, 65532, 524288, 65535, 65531, 524288, 65535, 65530, 524288, 65535, 65529, 524288, 0, 65529, 524288, 0, 65530, 524288, 0, 65531, 524288, 0, 65532, 524288, 0, 65533, 524288, 0, 65534, 524288, 0, 65535, 524288, 1, 65529, 524288, 1, 65530, 524288, 1, 65531, 524288, 1, 65532, 524288, 1, 65533, 524288, 1, 65534, 524288, 1, 65535, 524288, 2, 65532, 524288, 2, 65531, 524288, 2, 65530, 524288, 2, 65529, 524288, 2, 65533, 524288, 2, 65534, 524288, 3, 65534, 524288, 3, 65535, 524288, 3, 65533, 524288, 3, 65532, 524288, 4, 65531, 524288, 4, 65530, 524288, 4, 65532, 524288, 4, 65533, 524288, 3, 65528, 524288, 3, 65531, 524288, 3, 65530, 524288, 5, 65530, 524288)
+}
+
+[node name="ObjectPreview" parent="." unique_id=92789505 instance=ExtResource("4_jyhfs")]
+
+[node name="Objects" type="Node3D" parent="." unique_id=656719844]
+
+[node name="Items" type="Node3D" parent="." unique_id=1575102234]
+unique_name_in_owner = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1782715816]
+script = ExtResource("6_o6xl0")
+
+[node name="ElfInfoPanel" parent="UI" unique_id=2094314453 instance=ExtResource("7_tipki")]
+visible = false
+
+[node name="ObjectSelectPanel" type="Control" parent="UI" unique_id=1808574267]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 3
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+size_flags_horizontal = 0
+
+[node name="CategorySelect" type="PanelContainer" parent="UI/ObjectSelectPanel" unique_id=406585944]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 100.0
+grow_vertical = 2
+theme = ExtResource("6_tefeu")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ObjectSelectPanel/CategorySelect" unique_id=1412979663]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectSelectPanel/CategorySelect/MarginContainer" unique_id=1726945485]
+layout_mode = 2
+theme_override_constants/separation = 13
+alignment = 1
+
+[node name="BeltButton" type="Button" parent="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer" unique_id=1524101331]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_tefeu")
+text = "Belt"
+
+[node name="ElfButton" type="Button" parent="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer" unique_id=1329754699]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Elf"
+
+[node name="StoreButton" type="Button" parent="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer" unique_id=1796184181]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Store"
+
+[node name="SelectButton" type="Button" parent="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer" unique_id=1268613868]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Select"
+
+[node name="SubSelectPanels" type="Control" parent="UI/ObjectSelectPanel" unique_id=2138772728]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BeltSelect" type="PanelContainer" parent="UI/ObjectSelectPanel/SubSelectPanels" unique_id=671036198]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_tefeu")
+
+[node name="ElfSelect" type="PanelContainer" parent="UI/ObjectSelectPanel/SubSelectPanels" unique_id=142816381]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_tefeu")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect" unique_id=550233770]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer" unique_id=342729610]
+layout_mode = 2
+alignment = 1
+
+[node name="WoodCarverButton" type="Button" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer" unique_id=1681685624]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_tefeu")
+text = "Wood Carver"
+autowrap_mode = 2
+
+[node name="AssemblerButton" type="Button" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer" unique_id=749124729]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 10
+text = "Assember"
+autowrap_mode = 2
+
+[node name="PainterButton" type="Button" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer" unique_id=103753099]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 14
+text = "Painter"
+autowrap_mode = 2
+
+[node name="WeaverButton" type="Button" parent="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer" unique_id=894247674]
+custom_minimum_size = Vector2(60, 60)
+custom_maximum_size = Vector2(60, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("6_tefeu")
+theme_override_font_sizes/font_size = 14
+text = "Weaver"
+autowrap_mode = 2
+
+[node name="StoreSelect" type="PanelContainer" parent="UI/ObjectSelectPanel/SubSelectPanels" unique_id=2044779077]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("6_tefeu")
+
+[connection signal="pressed" from="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer/BeltButton" to="UI" method="_on_belt_button_pressed"]
+[connection signal="pressed" from="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer/ElfButton" to="UI" method="_on_elf_button_pressed"]
+[connection signal="pressed" from="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer/StoreButton" to="UI" method="_on_store_button_pressed"]
+[connection signal="pressed" from="UI/ObjectSelectPanel/CategorySelect/MarginContainer/VBoxContainer/SelectButton" to="UI" method="_on_select_button_pressed"]
+[connection signal="pressed" from="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer/WoodCarverButton" to="UI" method="_on_wood_carver_button_pressed"]
+[connection signal="pressed" from="UI/ObjectSelectPanel/SubSelectPanels/ElfSelect/MarginContainer/VBoxContainer/AssemblerButton" to="UI" method="_on_assembler_button_pressed"]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Worker" format=3 uid="uid://dbw61xux2akyq"]
+
+[ext_resource type="Script" uid="uid://rq53fkws5rix" path="res://resources/Recipe.gd" id="1_tdfwd"]
+[ext_resource type="Script" uid="uid://d2vo5adryv08a" path="res://resources/Worker.gd" id="2_wyynx"]
+
+[sub_resource type="Resource" id="Resource_87fwm"]
+script = ExtResource("1_tdfwd")
+inputs = Array[int]([2])
+output = 1
+metadata/_custom_type_script = "uid://rq53fkws5rix"
+
+[resource]
+script = ExtResource("2_wyynx")
+name = "Assember"
+recipes = Array[ExtResource("1_tdfwd")]([SubResource("Resource_87fwm")])
+metadata/_custom_type_script = "uid://d2vo5adryv08a"

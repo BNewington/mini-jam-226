@@ -15,6 +15,11 @@ run/main_scene="uid://bp4scipr0gan5"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+FactoryManager="*uid://dcp1tyj8pindr"
+UIManager="*uid://cnm24xykvcfa1"
+
 [display]
 
 window/stretch/mode="canvas_items"
@@ -22,15 +27,92 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/2d_shapes/plugin.cfg", "res://addons/primitive_2d/plugin.cfg", "res://addons/shape_rect/plugin.cfg", "res://addons/simple_shapes/plugin.cfg")
+enabled=PackedStringArray("res://addons/polydoodle/plugin.cfg", "res://addons/shape_rect/plugin.cfg")
 
 [gui]
 
 common/auto_focus_strategy=1
+theme/custom="uid://g3liab75e04c"
+
+[input]
+
+scroll_up={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 4,
+"canceled": false,
+"pressed": false,
+"double_click": false,
+"script": null
+)]
+}
+scroll_down={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 5,
+"canceled": false,
+"pressed": false,
+"double_click": false,
+"script": null
+)]
+}
+left_click={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"button_mask": 0,
+"position": Vector2(0, 0),
+"global_position": Vector2(0, 0),
+"factor": 1.0,
+"button_index": 1,
+"canceled": false,
+"pressed": false,
+"double_click": false,
+"script": null
+)]
+}
 
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
+
+[layer_names]
+
+3d_physics/layer_1="belts"
+3d_physics/layer_2="items"
+3d_physics/layer_3="stores"
+3d_physics/layer_4="workstations"
 
 [physics]
 
