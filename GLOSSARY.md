@@ -26,6 +26,10 @@ _Avoid_: Splitter, merger
 A building, 1×1, 2×1 or 2×2, that turns ingredients into a product by following its chosen Recipe, as long as Elves are working at it.
 _Avoid_: Machine, elf (for the building), worker
 
+**Workstation kind**:
+What sort of Workstation it is, such as a Carving Bench, which fixes its size and the Recipes it can follow.
+_Avoid_: Worker, workstation type
+
 **Santa's Sleigh**:
 The building finished items are delivered into, earning Christmas Cheer and filling Orders.
 _Avoid_: Sink, delivery point, store

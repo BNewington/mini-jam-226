@@ -38,6 +38,7 @@ Decided while charting (the starting point for every ticket):
 
 - [Godot 4.8 approaches for tick-based factory sims](tickets/02-godot-tick-sim-research.md): fixed-step accumulator in `_physics_process`, renderer lerps items between cells, typed dicts OK, item types as Resources rather than enum ints.
 - [Simulation tick and belt model](tickets/01-simulation-tick-and-belt-model.md): 0.1 s tick; speeds are whole ticks per cell or item (basic belt 5, Supply 10) so they can be upgraded; one item per cell, moved downstream first; belts accept from back and sides; Splitter and Merger become one Junction.
+- [How items, recipes and workstation kinds are stored as data](tickets/03-item-recipe-and-kind-data.md): `ItemType`, `Recipe` and `BuildingKind`/`WorkstationKind` resources in `data/`, all gathered in one `GameContent` file with costs and the inline order list; `Worker` and the item enum go.
 
 ## Not yet specified
 
